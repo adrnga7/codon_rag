@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codon"
+version = "0.1.0"
+description = "Codon: a RAG assistant that answers questions from a school's institutional documents."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# Heavy dependencies of the RAG pipeline (kept optional so CI and quick checks stay light).
+rag = [
+    "llama-index-core",
+    "llama-index-vector-stores-chroma",
+    "llama-index-embeddings-huggingface",
+    "llama-index-llms-ollama",
+    "chromadb",
+    "chainlit",
+    "pypdf",
+    "docx2txt",
+]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

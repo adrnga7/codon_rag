@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Secrets and local configuration
+.env
+
+# Documents and vector store: never commit institutional documents or derived data
+data/raw/*
+data/processed/*
+data/chroma/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Notebooks and editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Chainlit runtime files
+.files/
